@@ -13,6 +13,7 @@ public class CheckPointScript : MonoBehaviour
     private Sprite CheckpointActive;
     private CircleCollider2D cc;
 
+
     private void Awake()
     {
         animator = GetComponent<Animator>();

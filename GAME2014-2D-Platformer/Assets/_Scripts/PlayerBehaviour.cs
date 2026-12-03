@@ -30,6 +30,8 @@ public class PlayerBehaviour : MonoBehaviour
 
     public Slider HealthBar;
 
+    private SoundManager sm;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -44,6 +46,7 @@ public class PlayerBehaviour : MonoBehaviour
         animator.SetInteger("AnimState", 0);
         CurrentHealth = MaxHealth;
         HealthBar.value = CurrentHealth;
+        sm = FindAnyObjectByType<SoundManager>();
     }
 
     // Update is called once per frame
@@ -82,6 +85,7 @@ public class PlayerBehaviour : MonoBehaviour
         //Jump
         if(joystick.Vertical > joystickVerticalSensitivty && isGrounded && rb.linearVelocityY <= 0)
         {
+            sm.PlayJumpSFX();
             isJumping = true;
             rb.AddForce(Vector2.up * verticalForce * Time.deltaTime);
             animator.SetInteger("AnimState", 2);
@@ -102,6 +106,7 @@ public class PlayerBehaviour : MonoBehaviour
 
     private void Die()
     {
+        sm.PlayDieSFX();
         rb.linearVelocity = Vector2.zero;
         transform.position = spawnPoint.position;
         CurrentHealth = 3;
@@ -115,6 +120,7 @@ public class PlayerBehaviour : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            sm.PlayHurtSFX();
             EnemyDirection(collision.gameObject);
             if (isEnemyToTheRight) 
             { 
@@ -132,6 +138,10 @@ public class PlayerBehaviour : MonoBehaviour
                 Die();
             }
         }
+        else
+        {
+            sm.PlayLandSFX();
+        }
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
@@ -148,6 +158,7 @@ public class PlayerBehaviour : MonoBehaviour
 
         if (other.CompareTag("EndGoal"))
         {
+            sm.PlayWinSFX();
             int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
 
             if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
@@ -162,6 +173,7 @@ public class PlayerBehaviour : MonoBehaviour
 
         if(other.CompareTag("CheckPoint"))
         {
+            sm.PlayCheckpointSFX();
             spawnPoint = other.transform;
         }
     }
