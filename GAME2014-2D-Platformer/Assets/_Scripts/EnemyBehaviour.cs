@@ -33,10 +33,15 @@ public class EnemyBehaviour : MonoBehaviour
         horizontalForce = Random.Range(300f, 500f);
     }
 
+    private void FixedUpdate()
+    {
+        Patrol();
+    }
+
     // Update is called once per frame
     void Update()
     {
-        Patrol();
+        
     }
 
     private void Patrol()

@@ -27,10 +27,15 @@ public class MovingPlatformScript : MonoBehaviour
         PPoint2 = PatrolPoints[1];
     }
 
+    private void FixedUpdate()
+    {
+        Patrol();
+    }
+
     // Update is called once per frame
     void Update()
     {
-        Patrol();
+        
     }
 
     private void Patrol()

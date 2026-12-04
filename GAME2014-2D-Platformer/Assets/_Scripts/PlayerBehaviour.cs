@@ -85,10 +85,10 @@ public class PlayerBehaviour : MonoBehaviour
         //Jump
         if(joystick.Vertical > joystickVerticalSensitivty && isGrounded && rb.linearVelocityY <= 0)
         {
-            sm.PlayJumpSFX();
             isJumping = true;
             rb.AddForce(Vector2.up * verticalForce * Time.deltaTime);
             animator.SetInteger("AnimState", 2);
+            sm.PlayJumpSFX();
         }
     }
 
@@ -120,7 +120,6 @@ public class PlayerBehaviour : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            sm.PlayHurtSFX();
             EnemyDirection(collision.gameObject);
             if (isEnemyToTheRight) 
             { 
@@ -133,6 +132,7 @@ public class PlayerBehaviour : MonoBehaviour
             camShaker.AmplitudeGain = 1;
             CurrentHealth--;
             HealthBar.value = CurrentHealth;
+            sm.PlayHurtSFX();
             if(CurrentHealth <= 0)
             {
                 Die();

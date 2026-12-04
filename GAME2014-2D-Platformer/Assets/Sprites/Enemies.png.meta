@@ -471,7 +471,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemies_46
+      name: FlyEnemy1
       rect:
         serializedVersion: 2
         x: 80
@@ -493,7 +493,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemies_47
+      name: FlyEnemy2
       rect:
         serializedVersion: 2
         x: 96
@@ -515,7 +515,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemies_48
+      name: FlyEnemy3
       rect:
         serializedVersion: 2
         x: 112
@@ -537,7 +537,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemies_49
+      name: FlyEnemy4
       rect:
         serializedVersion: 2
         x: 128
@@ -3435,10 +3435,6 @@ TextureImporter:
       Enemies_43: -1419003267
       Enemies_44: -1887070648
       Enemies_45: 601028656
-      Enemies_46: 2059779506
-      Enemies_47: 52143605
-      Enemies_48: -1200980584
-      Enemies_49: 305008398
       Enemies_5: 218746808
       Enemies_50: -1244198993
       Enemies_51: -1290213573
@@ -3490,6 +3486,10 @@ TextureImporter:
       Enemies_97: 1748031917
       Enemies_98: 1093608769
       Enemies_99: -1823996658
+      FlyEnemy1: 2059779506
+      FlyEnemy2: 52143605
+      FlyEnemy3: -1200980584
+      FlyEnemy4: 305008398
       Snake_Walk1: 893786807
       Snake_Walk2: -425380588
       Snake_Walk3: -393257805
