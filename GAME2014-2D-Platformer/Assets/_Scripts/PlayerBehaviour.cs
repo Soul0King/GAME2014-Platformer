@@ -106,11 +106,11 @@ public class PlayerBehaviour : MonoBehaviour
 
     private void Die()
     {
-        sm.PlayDieSFX();
         rb.linearVelocity = Vector2.zero;
         transform.position = spawnPoint.position;
         CurrentHealth = 3;
         HealthBar.value = CurrentHealth;
+        sm.PlayDieSFX();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -132,11 +132,11 @@ public class PlayerBehaviour : MonoBehaviour
             camShaker.AmplitudeGain = 1;
             CurrentHealth--;
             HealthBar.value = CurrentHealth;
-            sm.PlayHurtSFX();
             if(CurrentHealth <= 0)
             {
                 Die();
             }
+            sm.PlayHurtSFX();
         }
         else
         {
