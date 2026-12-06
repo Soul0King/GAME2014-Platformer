@@ -32,6 +32,13 @@ public class PlayerBehaviour : MonoBehaviour
 
     private SoundManager sm;
 
+    [SerializeField] GameObject swordPrefab;
+
+    private bool isFacingRight = true;
+
+    private Transform swordSpawnRight;
+    private Transform swordSpawnLeft;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -47,6 +54,8 @@ public class PlayerBehaviour : MonoBehaviour
         CurrentHealth = MaxHealth;
         HealthBar.value = CurrentHealth;
         sm = FindAnyObjectByType<SoundManager>();
+        swordSpawnRight = transform.Find("SwordSpawnRight");
+        swordSpawnLeft = transform.Find("SwordSpawnLeft");
     }
 
     // Update is called once per frame
@@ -68,6 +77,7 @@ public class PlayerBehaviour : MonoBehaviour
         {
             rb.AddForce(Vector2.right * horizontalForce * Time.deltaTime);
             sr.flipX = false;
+            isFacingRight = true;
             if (!isJumping) animator.SetInteger("AnimState", 1);
         } 
         //Left
@@ -75,6 +85,7 @@ public class PlayerBehaviour : MonoBehaviour
         {
             rb.AddForce(Vector2.left * horizontalForce * Time.deltaTime);
             sr.flipX = true;
+            isFacingRight = false;
             if (!isJumping) animator.SetInteger("AnimState", 1);
             
         }
@@ -111,6 +122,23 @@ public class PlayerBehaviour : MonoBehaviour
         CurrentHealth = 3;
         HealthBar.value = CurrentHealth;
         sm.PlayDieSFX();
+    }
+
+    public void Attack()
+    {
+        animator.SetTrigger("Attack");
+        if (isFacingRight)
+        {
+            GameObject sword = Instantiate(swordPrefab, swordSpawnRight.position, Quaternion.identity);
+            sword.GetComponent<SwordScript>().SetFacing(false);
+        }
+        else
+        {
+            GameObject sword = Instantiate(swordPrefab, swordSpawnLeft.position, Quaternion.identity);
+            sword.GetComponent<SwordScript>().SetFacing(true);
+        }
+        sm.PlaySwordSFX();
+        
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

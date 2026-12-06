@@ -51,4 +51,8 @@ public class SoundManager : MonoBehaviour
     {
         source.PlayOneShot(clips[5]);
     }
+    public void PlaySwordSFX()
+    {
+        source.PlayOneShot(clips[6]);
+    }
 }
