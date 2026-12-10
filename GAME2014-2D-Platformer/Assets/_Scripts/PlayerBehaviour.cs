@@ -201,8 +201,8 @@ public class PlayerBehaviour : MonoBehaviour
 
         if(other.CompareTag("CheckPoint"))
         {
-            sm.PlayCheckpointSFX();
             spawnPoint = other.transform;
+            sm.PlayCheckpointSFX();
         }
     }
 
